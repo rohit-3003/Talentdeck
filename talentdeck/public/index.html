@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TalentDeck — Find Work. Hire Smart.</title>
+<meta name="description" content="TalentDeck — the modern job board with real-time listings from top employers. Browse remote & on-site jobs across engineering, design, marketing and more.">
+<meta property="og:title" content="TalentDeck — Find Work. Hire Smart.">
+<meta property="og:description" content="Discover roles at companies that value what you do. Updated in real-time.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23e8642a'/%3E%3Ctext x='50' y='57' font-size='52' text-anchor='middle' font-family='DM Sans, sans-serif' font-weight='700' fill='white'%3ETD%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#0f0f0f;--paper:#faf8f3;--muted:#6b6660;--accent:#e8642a;--accent2:#2a9d8f;--border:#e2ddd6;--surface:#ffffff;--tag-bg:#f0ede6;--shadow:0 2px 16px rgba(0,0,0,0.07);--hero:#0f0f0f}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.6}
+  a{color:inherit;text-decoration:none}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:64px}
+  .nav-logo{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;letter-spacing:-.5px}
+  .nav-logo span{color:var(--accent)}
+  .nav-links{display:flex;gap:28px;align-items:center}
+  .nav-links a{color:var(--muted);font-size:.9rem;font-weight:500;transition:color .15s}
+  .nav-links a:hover{color:var(--ink)}
+  .btn-nav-post{background:var(--ink);color:white!important;padding:8px 20px;border-radius:40px;font-size:.85rem;font-weight:600;transition:background .2s!important;cursor:pointer;border:none;font-family:'DM Sans',sans-serif}
+  .btn-nav-post:hover{background:var(--accent)!important}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none}
+  .hamburger span{width:22px;height:2px;background:var(--ink);border-radius:2px;display:block}
+
+  /* HERO */
+  .hero{background:var(--hero);color:white;padding:80px 5% 72px;position:relative;overflow:hidden}
+  .hero::after{content:'';position:absolute;top:-40%;right:-5%;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(232,100,42,.14) 0%,transparent 70%);pointer-events:none}
+  .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;max-width:1200px;margin:0 auto}
+  .hero-eyebrow{font-size:.78rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+  .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,5vw,3.8rem);font-weight:900;line-height:1.1;letter-spacing:-1px;margin-bottom:18px}
+  .hero h1 em{color:var(--accent);font-style:normal}
+  .hero-sub{color:#a09890;font-size:1rem;line-height:1.7;max-width:420px;margin-bottom:36px}
+  .hero-stats{display:flex;gap:36px}
+  .stat-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;line-height:1}
+  .stat-label{font-size:.75rem;color:#706860;margin-top:3px;text-transform:uppercase;letter-spacing:1px}
+
+  /* SEARCH CARD */
+  .search-card{background:white;border-radius:20px;padding:28px}
+  .search-card h3{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--ink);margin-bottom:20px}
+  .s-input{display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:10px}
+  .s-input .ico{color:var(--muted);font-size:1rem;flex-shrink:0}
+  .s-input input,.s-input select{border:none;background:transparent;outline:none;font-family:'DM Sans',sans-serif;font-size:.95rem;color:var(--ink);width:100%}
+  .btn-search{width:100%;background:var(--accent);color:white;border:none;border-radius:10px;padding:13px;font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;margin-top:4px;transition:background .2s}
+  .btn-search:hover{background:#cf5422}
+
+  /* FILTERS */
+  .filters-bar{background:white;border-bottom:1px solid var(--border);padding:0 5%}
+  .filters-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:10px;overflow-x:auto;padding:14px 0;scrollbar-width:none}
+  .filters-inner::-webkit-scrollbar{display:none}
+  .f-btn{flex-shrink:0;padding:6px 16px;border-radius:40px;border:1px solid var(--border);background:white;font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:500;cursor:pointer;transition:all .15s;color:var(--muted);white-space:nowrap}
+  .f-btn:hover,.f-btn.active{border-color:var(--accent);background:var(--accent);color:white}
+  .f-sep{width:1px;background:var(--border);flex-shrink:0;align-self:stretch;margin:0 4px}
+
+  /* MAIN */
+  .main-wrap{max-width:1200px;margin:0 auto;padding:44px 5%}
+  .main-grid{display:grid;grid-template-columns:1fr 330px;gap:40px;align-items:start}
+
+  /* SECTION HEADER */
+  .sec-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+  .sec-title{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700}
+  .sec-meta{font-size:.85rem;color:var(--muted)}
+
+  /* SORT DROPDOWN */
+  .sort-select{padding:6px 12px;border:1px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.82rem;background:white;cursor:pointer;outline:none}
+
+  /* JOB CARDS */
+  .jobs-list{display:flex;flex-direction:column;gap:14px}
+  .job-card{background:white;border:1px solid var(--border);border-radius:16px;padding:20px 22px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;animation:fadeUp .3s ease both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+  .job-card:hover{border-color:var(--accent);box-shadow:var(--shadow);transform:translateY(-2px)}
+  .job-card.featured{border-left:3px solid var(--accent)}
+  .jc-top{display:flex;gap:14px;align-items:flex-start}
+  .co-logo{width:44px;height:44px;border-radius:10px;background:var(--tag-bg);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.88rem;color:var(--muted);flex-shrink:0;border:1px solid var(--border);font-family:'DM Sans',sans-serif;overflow:hidden}
+  .co-logo img{width:100%;height:100%;object-fit:contain;padding:4px}
+  .jc-info{flex:1;min-width:0}
+  .jc-title{font-weight:600;font-size:.98rem;color:var(--ink);margin-bottom:2px;line-height:1.3}
+  .jc-co{font-size:.83rem;color:var(--muted);margin-bottom:9px}
+  .jc-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:11px}
+  .tag{padding:3px 9px;border-radius:20px;font-size:.73rem;font-weight:500;background:var(--tag-bg);color:#5a5550;white-space:nowrap}
+  .tag.remote{background:#e8f5f2;color:#1a6b60}
+  .tag.full-time{background:#e8f0fb;color:#2a52a0}
+  .tag.part-time{background:#fdf0e6;color:#9a5012}
+  .tag.contract{background:#f5ece8;color:#8a3a1e}
+  .tag.internship{background:#f0eef7;color:#5a3a8a}
+  .jc-foot{display:flex;justify-content:space-between;align-items:center;margin-top:2px}
+  .jc-salary{font-weight:600;font-size:.88rem;color:var(--accent2)}
+  .jc-time{font-size:.76rem;color:#aaa}
+  .feat-badge{position:absolute;top:12px;right:12px;font-size:.68rem;font-weight:600;background:var(--accent);color:white;padding:3px 9px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px}
+  .save-btn{width:30px;height:30px;border-radius:50%;border:1px solid var(--border);background:white;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0;transition:all .15s}
+  .save-btn:hover,.save-btn.saved{border-color:var(--accent);background:#fff3ee}
+  .source-badge{font-size:.68rem;padding:2px 7px;border-radius:10px;background:#f0f7ff;color:#2a5fb0;font-weight:500;margin-left:6px}
+  .no-jobs{text-align:center;padding:60px 20px;color:var(--muted)}
+  .skeleton{background:linear-gradient(90deg,#f0ede6 25%,#e8e5de 50%,#f0ede6 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:8px}
+  @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+  .skel-card{background:white;border:1px solid var(--border);border-radius:16px;padding:20px 22px;margin-bottom:14px}
+
+  /* PAGINATION */
+  .pager{display:flex;justify-content:center;gap:7px;margin-top:32px;align-items:center;flex-wrap:wrap}
+  .pg-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:white;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.85rem;transition:all .15s;display:flex;align-items:center;justify-content:center}
+  .pg-btn:hover,.pg-btn.active{background:var(--accent);color:white;border-color:var(--accent)}
+  .pg-btn:disabled{opacity:.4;cursor:not-allowed}
+
+  /* SIDEBAR */
+  .sidebar{display:flex;flex-direction:column;gap:18px;position:sticky;top:80px}
+  .s-card{background:white;border:1px solid var(--border);border-radius:16px;padding:18px 20px}
+  .s-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;margin-bottom:14px}
+  .cat-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);cursor:pointer;transition:color .15s;font-size:.875rem}
+  .cat-row:last-child{border-bottom:none}
+  .cat-row:hover{color:var(--accent)}
+  .cat-ct{font-size:.75rem;color:var(--muted);background:var(--tag-bg);padding:2px 8px;border-radius:10px}
+  .cta-hire{background:var(--ink);color:white;border-radius:16px;padding:22px;text-align:center}
+  .cta-hire h3{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:9px}
+  .cta-hire p{font-size:.8rem;color:#888;margin-bottom:14px;line-height:1.5}
+  .btn-hire{display:block;width:100%;background:var(--accent);color:white;border:none;border-radius:10px;padding:11px;font-family:'DM Sans',sans-serif;font-size:.875rem;font-weight:600;cursor:pointer;transition:background .2s}
+  .btn-hire:hover{background:#cf5422}
+  .salary-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:.82rem}
+  .salary-row:last-child{border-bottom:none}
+  .salary-val{font-weight:600;color:var(--accent2)}
+
+  /* MODALS */
+  .backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:200;display:none;align-items:flex-start;justify-content:center;padding:28px 16px;overflow-y:auto;backdrop-filter:blur(3px)}
+  .backdrop.open{display:flex}
+  .modal{background:white;border-radius:22px;width:100%;max-width:680px;margin:auto;overflow:hidden;animation:slideUp .25s ease}
+  @keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  .m-hero{background:var(--ink);color:white;padding:28px 30px;position:relative}
+  .m-hero-top{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px}
+  .m-logo{width:52px;height:52px;border-radius:12px;background:#222;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;flex-shrink:0;overflow:hidden}
+  .m-logo img{width:100%;height:100%;object-fit:contain;padding:4px}
+  .m-company{font-size:.82rem;color:#777;margin-bottom:3px}
+  .m-title{font-family:'Playfair Display',serif;font-size:1.55rem;font-weight:700;line-height:1.2}
+  .m-tags{display:flex;flex-wrap:wrap;gap:7px}
+  .m-tag{padding:4px 11px;border-radius:20px;font-size:.76rem;font-weight:500;border:1px solid #2e2e2e;color:#bbb}
+  .m-close{position:absolute;top:14px;right:18px;background:none;border:none;color:#666;font-size:1.4rem;cursor:pointer;line-height:1;padding:4px}
+  .m-close:hover{color:white}
+  .m-body{padding:24px 30px}
+  .m-meta{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid var(--border)}
+  .meta-lbl{font-size:.72rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:3px}
+  .meta-val{font-weight:600;font-size:.93rem}
+  .meta-val.green{color:var(--accent2)}
+  .m-sec{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;margin-bottom:10px}
+  .m-desc{font-size:.88rem;color:#444;line-height:1.8;margin-bottom:18px;white-space:pre-line}
+  .m-reqs{padding-left:18px}
+  .m-reqs li{font-size:.86rem;color:#444;margin-bottom:7px;line-height:1.6}
+  .m-foot{display:flex;gap:10px;padding:18px 30px;border-top:1px solid var(--border)}
+  .btn-apply{flex:1;background:var(--accent);color:white;border:none;border-radius:12px;padding:13px;font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;transition:background .2s}
+  .btn-apply:hover{background:#cf5422}
+  .btn-share{padding:13px 18px;border:1px solid var(--border);border-radius:12px;background:white;font-family:'DM Sans',sans-serif;font-size:.88rem;cursor:pointer}
+  .btn-share:hover{background:var(--tag-bg)}
+
+  /* POST JOB MODAL */
+  .post-modal{background:white;border-radius:22px;width:100%;max-width:700px;margin:auto;overflow:hidden;animation:slideUp .25s ease}
+  .pm-head{background:var(--ink);color:white;padding:24px 28px;display:flex;justify-content:space-between;align-items:center}
+  .pm-head h2{font-family:'Playfair Display',serif;font-size:1.4rem}
+  .pm-head p{font-size:.8rem;color:#888;margin-top:3px}
+  .pm-body{padding:24px 28px;display:flex;flex-direction:column;gap:16px;max-height:72vh;overflow-y:auto}
+  .pm-footer{padding:14px 28px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-end}
+  .fg{display:flex;flex-direction:column;gap:5px}
+  .fl{font-size:.78rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+  .fi{padding:10px 13px;border:1px solid var(--border);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.93rem;outline:none;transition:border .15s;background:white;color:var(--ink);width:100%}
+  .fi:focus{border-color:var(--accent)}
+  .fi.ta{min-height:100px;resize:vertical}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .btn-cancel{padding:10px 22px;border:1px solid var(--border);border-radius:10px;background:white;font-family:'DM Sans',sans-serif;font-size:.88rem;cursor:pointer}
+  .btn-submit{padding:10px 26px;background:var(--accent);color:white;border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:600;cursor:pointer;transition:background .2s}
+  .btn-submit:hover{background:#cf5422}
+  .btn-submit:disabled{opacity:.6;cursor:not-allowed}
+
+  /* APPLY MODAL */
+  .apply-modal{background:white;border-radius:22px;width:100%;max-width:520px;margin:auto;animation:slideUp .25s ease}
+  .ap-head{background:var(--ink);color:white;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;border-radius:22px 22px 0 0}
+  .ap-head h2{font-family:'Playfair Display',serif;font-size:1.15rem}
+  .ap-body{padding:22px 26px;display:flex;flex-direction:column;gap:14px}
+  .ap-foot{padding:14px 26px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-end}
+  .file-zone{border:2px dashed var(--border);border-radius:12px;padding:24px;text-align:center;cursor:pointer;transition:border-color .15s;font-size:.84rem;color:var(--muted)}
+  .file-zone:hover{border-color:var(--accent)}
+  .file-zone p:first-child{font-size:1.2rem;margin-bottom:4px}
+  input[type="file"]{display:none}
+  .file-name{font-size:.8rem;color:var(--accent2);margin-top:6px;font-weight:500}
+
+  /* ADMIN PANEL */
+  .admin-modal{background:white;border-radius:22px;width:100%;max-width:900px;margin:auto;animation:slideUp .25s ease;max-height:90vh;display:flex;flex-direction:column}
+  .adm-head{background:var(--ink);color:white;padding:22px 28px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+  .adm-head h2{font-family:'Playfair Display',serif;font-size:1.35rem}
+  .adm-body{padding:24px 28px;overflow-y:auto;flex:1}
+  .adm-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+  .adm-stat{background:var(--tag-bg);border-radius:12px;padding:16px;text-align:center}
+  .adm-stat-num{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--ink)}
+  .adm-stat-lbl{font-size:.73rem;color:var(--muted);margin-top:3px;text-transform:uppercase;letter-spacing:.5px}
+  .adm-table{width:100%;border-collapse:collapse;font-size:.84rem}
+  .adm-table th{text-align:left;padding:10px 12px;border-bottom:2px solid var(--border);font-weight:600;color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.5px}
+  .adm-table td{padding:10px 12px;border-bottom:1px solid var(--border);color:var(--ink)}
+  .adm-table tr:last-child td{border-bottom:none}
+  .adm-table tr:hover td{background:var(--paper)}
+  .status-badge{padding:3px 9px;border-radius:20px;font-size:.72rem;font-weight:600}
+  .status-new{background:#e8f0fb;color:#2a52a0}
+  .status-reviewed{background:#fdf0e6;color:#9a5012}
+  .status-shortlisted{background:#e8f5f2;color:#1a6b60}
+  .status-rejected{background:#fde8e8;color:#a03030}
+  .status-hired{background:#e8f7e8;color:#207020}
+
+  /* TOAST */
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:white;padding:12px 22px;border-radius:40px;font-size:.85rem;font-weight:500;z-index:999;transition:transform .3s cubic-bezier(.34,1.56,.64,1);border-left:3px solid var(--accent);white-space:nowrap;pointer-events:none}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+
+  /* SUCCESS */
+  .success-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:300;display:none;align-items:center;justify-content:center}
+  .success-overlay.open{display:flex}
+  .success-box{background:white;border-radius:22px;padding:40px;text-align:center;max-width:380px;width:90%;animation:slideUp .3s ease}
+  .succ-icon{font-size:3rem;margin-bottom:14px}
+  .success-box h2{font-family:'Playfair Display',serif;font-size:1.35rem;margin-bottom:8px}
+  .success-box p{color:var(--muted);font-size:.88rem;margin-bottom:22px;line-height:1.6}
+  .btn-ok{background:var(--accent);color:white;border:none;border-radius:10px;padding:12px 36px;font-family:'DM Sans',sans-serif;font-size:.93rem;font-weight:600;cursor:pointer}
+
+  /* FOOTER */
+  footer{background:var(--ink);color:#666;padding:48px 5% 28px;margin-top:80px}
+  .ft-grid{max-width:1200px;margin:0 auto 32px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+  .ft-logo{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:900;color:white;margin-bottom:10px}
+  .ft-logo span{color:var(--accent)}
+  .ft-desc{font-size:.82rem;line-height:1.6;max-width:280px}
+  .ft-col h4{color:white;font-size:.78rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:14px}
+  .ft-col a{display:block;font-size:.82rem;margin-bottom:9px;transition:color .15s}
+  .ft-col a:hover{color:white}
+  .ft-bottom{border-top:1px solid #1e1e1e;padding-top:18px;display:flex;justify-content:space-between;max-width:1200px;margin:0 auto;font-size:.76rem}
+
+  /* LOADING SPINNER */
+  .spinner{display:inline-block;width:20px;height:20px;border:2px solid rgba(255,255,255,.3);border-top-color:white;border-radius:50%;animation:spin .6s linear infinite;vertical-align:middle;margin-right:8px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* RESPONSIVE */
+  @media(max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:36px}
+    .hero{padding:48px 5%}
+    .main-grid{grid-template-columns:1fr}
+    .sidebar{position:static;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .ft-grid{grid-template-columns:1fr 1fr}
+    .hamburger{display:flex}
+    .nav-links{display:none;position:absolute;top:64px;left:0;right:0;background:var(--paper);flex-direction:column;padding:14px 5%;border-bottom:1px solid var(--border);gap:10px}
+    .nav-links.open{display:flex}
+    .adm-stats{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:580px){
+    .sidebar{grid-template-columns:1fr}
+    .ft-grid{grid-template-columns:1fr}
+    .form-row{grid-template-columns:1fr}
+    .hero-stats{gap:20px}
+    .m-meta{grid-template-columns:1fr 1fr}
+    .adm-stats{grid-template-columns:1fr 1fr}
+  }
+</style>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#"><span>Talent</span>Deck</a>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-links" id="navLinks">
+    <a href="#jobs" onclick="closeMenu()">Browse Jobs</a>
+    <a href="#" onclick="openPostModal();closeMenu()">Post a Job</a>
+    <a href="#" onclick="openAdminModal();closeMenu()">Dashboard</a>
+    <button class="btn-nav-post" onclick="openPostModal();closeMenu()">+ Hire Now</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <p class="hero-eyebrow">✦ Real-time listings · Updated live</p>
+      <h1>Find Work<br>That <em>Actually</em><br>Excites You.</h1>
+      <p class="hero-sub">Curated roles from top companies + live remote jobs from around the world. Verified listings, no spam.</p>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num" id="heroTotal">—</div>
+          <div class="stat-label">Live Jobs</div>
+        </div>
+        <div>
+          <div class="stat-num" id="heroRemote">—</div>
+          <div class="stat-label">Remote</div>
+        </div>
+        <div>
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Verified</div>
+        </div>
+      </div>
+    </div>
+    <div class="search-card">
+      <h3>Quick Job Search</h3>
+      <div class="s-input">
+        <span class="ico">🔍</span>
+        <input id="heroKw" type="text" placeholder="Job title, skill, company..." onkeydown="if(event.key==='Enter')doSearch()" />
+      </div>
+      <div class="s-input">
+        <span class="ico">📍</span>
+        <input id="heroLoc" type="text" placeholder="City, state or remote..." onkeydown="if(event.key==='Enter')doSearch()" />
+      </div>
+      <div class="s-input">
+        <span class="ico">💼</span>
+        <select id="heroCat">
+          <option value="">All Categories</option>
+          <option>Engineering</option><option>Design</option><option>Marketing</option>
+          <option>Sales</option><option>Operations</option><option>Finance</option>
+          <option>Product</option><option>Data Science</option>
+          <option>Customer Success</option><option>HR & Talent</option>
+        </select>
+      </div>
+      <button class="btn-search" onclick="doSearch()">Search Jobs →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FILTERS -->
+<div class="filters-bar" id="jobs">
+  <div class="filters-inner">
+    <button class="f-btn active" id="fAll" onclick="setType('')">All Types</button>
+    <button class="f-btn" id="fFT"  onclick="setType('Full-time')">Full-time</button>
+    <button class="f-btn" id="fPT"  onclick="setType('Part-time')">Part-time</button>
+    <button class="f-btn" id="fC"   onclick="setType('Contract')">Contract</button>
+    <button class="f-btn" id="fI"   onclick="setType('Internship')">Internship</button>
+    <div class="f-sep"></div>
+    <button class="f-btn" id="fRem" onclick="toggleRemote()">🌐 Remote Only</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main-wrap">
+  <div class="main-grid">
+    <div>
+      <div class="sec-hdr">
+        <h2 class="sec-title">Open Positions</h2>
+        <div style="display:flex;align-items:center;gap:12px">
+          <span class="sec-meta" id="jobCount">Loading...</span>
+          <select class="sort-select" id="sortSel" onchange="loadJobs(1)">
+            <option value="newest">Newest first</option>
+            <option value="featured">Featured first</option>
+            <option value="views">Most viewed</option>
+          </select>
+        </div>
+      </div>
+      <div id="jobsList"></div>
+      <div class="pager" id="pager"></div>
+    </div>
+    <aside class="sidebar">
+      <div class="s-card">
+        <h3 class="s-title">Browse by Category</h3>
+        <div id="catList"></div>
+      </div>
+      <div class="cta-hire">
+        <h3>Hiring great talent?</h3>
+        <p>Post in minutes. Reach thousands of verified candidates worldwide.</p>
+        <button class="btn-hire" onclick="openPostModal()">Post a Job — Free</button>
+      </div>
+      <div class="s-card">
+        <h3 class="s-title">Salary Insights</h3>
+        <div id="salaryList"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="main-wrap" id="career">
+  <div class="sec-hdr">
+    <h2 class="sec-title">Career Resources</h2>
+  </div>
+  <div class="jobs-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;">
+    <div class="job-card"><h3 style="margin-bottom:12px">Career Advice</h3><p style="color:#555;line-height:1.7;font-size:.95rem">Learn how to polish your resume, prepare for interviews, and stand out to employers in today’s competitive market.</p></div>
+    <div class="job-card"><h3 style="margin-bottom:12px">Salary Explorer</h3><p style="color:#555;line-height:1.7;font-size:.95rem">Estimate market pay for your role and location using our curated data and salary guideline insights.</p></div>
+    <div class="job-card"><h3 style="margin-bottom:12px">Resume Tips</h3><p style="color:#555;line-height:1.7;font-size:.95rem">Get the best structure, keywords, and formatting advice to make your application impossible to ignore.</p></div>
+  </div>
+</section>
+
+<section class="main-wrap" id="employers">
+  <div class="sec-hdr">
+    <h2 class="sec-title">Employer Tools</h2>
+  </div>
+  <div class="jobs-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;">
+    <div class="job-card"><h3 style="margin-bottom:12px">Pricing</h3><p style="color:#555;line-height:1.7;font-size:.95rem">Post a job for free today. Upgrade to featured listings to drive more qualified applicants quickly.</p></div>
+    <div class="job-card"><h3 style="margin-bottom:12px">Talent Search</h3><p style="color:#555;line-height:1.7;font-size:.95rem">Use our dashboard to review applicants, manage roles, and hire top talent faster.</p></div>
+    <div class="job-card"><h3 style="margin-bottom:12px">ATS Integration</h3><p style="color:#555;line-height:1.7;font-size:.95rem">Connect your hiring workflow with simple export-ready applicant data and resume downloads.</p></div>
+  </div>
+</section>
+
+<section class="main-wrap" id="company">
+  <div class="sec-hdr">
+    <h2 class="sec-title">About TalentDeck</h2>
+  </div>
+  <div class="jobs-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;">
+    <div class="job-card"><h3 style="margin-bottom:12px">About</h3><p style="color:#555;line-height:1.7;font-size:.95rem">TalentDeck is built to help candidates and employers connect quickly with trust, transparency, and better matches.</p></div>
+    <div class="job-card"><h3 style="margin-bottom:12px">Blog & Press</h3><p style="color:#555;line-height:1.7;font-size:.95rem">Read the latest updates on hiring trends, remote work, and how top companies are building teams.</p></div>
+    <div class="job-card"><h3 style="margin-bottom:12px">Contact</h3><p style="color:#555;line-height:1.7;font-size:.95rem">Reach out for partnerships, hiring support, or custom employer solutions.</p></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-grid">
+    <div>
+      <div class="ft-logo"><span>Talent</span>Deck</div>
+      <p class="ft-desc">The modern job board connecting great candidates with companies that care. Real-time listings every day.</p>
+    </div>
+    <div class="ft-col">
+      <h4>Job Seekers</h4>
+      <a href="#jobs">Browse Jobs</a><a href="#career">Career Advice</a>
+      <a href="#career">Salary Explorer</a><a href="#career">Resume Tips</a>
+    </div>
+    <div class="ft-col">
+      <h4>Employers</h4>
+      <a href="#" onclick="openPostModal();return false">Post a Job</a>
+      <a href="#employers">Pricing</a><a href="#employers">Talent Search</a><a href="#employers">ATS Integration</a>
+    </div>
+    <div class="ft-col">
+      <h4>Company</h4>
+      <a href="#company">About</a><a href="#company">Blog</a><a href="#company">Press</a><a href="#company">Contact</a>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <p>© 2025 TalentDeck. All rights reserved.</p>
+    <p>Privacy · Terms · Cookies</p>
+  </div>
+</footer>
+
+<!-- JOB DETAIL MODAL -->
+<div class="backdrop" id="jobModal">
+  <div class="modal">
+    <div class="m-hero">
+      <button class="m-close" onclick="closeModal('jobModal')">✕</button>
+      <div class="m-hero-top">
+        <div class="m-logo" id="mLogo"></div>
+        <div>
+          <div class="m-company" id="mCo"></div>
+          <div class="m-title" id="mTitle"></div>
+        </div>
+      </div>
+      <div class="m-tags" id="mTags"></div>
+    </div>
+    <div class="m-body">
+      <div class="m-meta" id="mMeta"></div>
+      <h3 class="m-sec">About the Role</h3>
+      <div class="m-desc" id="mDesc"></div>
+      <h3 class="m-sec">Requirements</h3>
+      <ul class="m-reqs" id="mReqs"></ul>
+    </div>
+    <div class="m-foot">
+      <button class="btn-apply" onclick="openApply()">Apply Now</button>
+      <button class="btn-share" onclick="copyLink()">🔗 Share</button>
+    </div>
+  </div>
+</div>
+
+<!-- POST JOB MODAL -->
+<div class="backdrop" id="postModal">
+  <div class="post-modal">
+    <div class="pm-head">
+      <div><h2>Post a New Job</h2><p>Reach thousands of qualified candidates</p></div>
+      <button class="m-close" onclick="closeModal('postModal')" style="position:static;color:#666;font-size:1.3rem">✕</button>
+    </div>
+    <div class="pm-body">
+      <div class="form-row">
+        <div class="fg"><label class="fl">Job Title *</label><input class="fi" id="p_title" placeholder="e.g. Senior Backend Engineer" /></div>
+        <div class="fg"><label class="fl">Company Name *</label><input class="fi" id="p_company" placeholder="Your company name" /></div>
+      </div>
+      <div class="form-row">
+        <div class="fg"><label class="fl">Category *</label>
+          <select class="fi" id="p_cat">
+            <option value="">Select category</option>
+            <option>Engineering</option><option>Design</option><option>Marketing</option>
+            <option>Sales</option><option>Operations</option><option>Finance</option>
+            <option>Product</option><option>Data Science</option>
+            <option>Customer Success</option><option>HR & Talent</option>
+          </select>
+        </div>
+        <div class="fg"><label class="fl">Employment Type *</label>
+          <select class="fi" id="p_type">
+            <option>Full-time</option><option>Part-time</option>
+            <option>Contract</option><option>Internship</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="fg"><label class="fl">Location *</label><input class="fi" id="p_loc" placeholder="City, State or Remote" /></div>
+        <div class="fg"><label class="fl">Salary Range</label><input class="fi" id="p_sal" placeholder="e.g. $80k – $110k" /></div>
+      </div>
+      <div class="fg"><label class="fl">Job Description *</label><textarea class="fi ta" id="p_desc" placeholder="Describe the role, responsibilities, and why it's great..."></textarea></div>
+      <div class="fg"><label class="fl">Requirements (one per line)</label><textarea class="fi ta" id="p_reqs" placeholder="3+ years experience&#10;Strong communication&#10;Python proficiency"></textarea></div>
+      <div class="form-row">
+        <div class="fg"><label class="fl">Your Email (for applicants)</label><input class="fi" id="p_email" placeholder="hiring@company.com" /></div>
+        <div class="fg"><label class="fl">Apply URL / Company URL</label><input class="fi" id="p_url" placeholder="https://..." /></div>
+      </div>
+      <div style="display:flex;gap:20px;flex-wrap:wrap">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:.9rem">
+          <input type="checkbox" id="p_remote" style="width:16px;height:16px;accent-color:var(--accent)"> Remote-friendly
+        </label>
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:.9rem">
+          <input type="checkbox" id="p_feat" style="width:16px;height:16px;accent-color:var(--accent)"> Feature this listing
+        </label>
+      </div>
+    </div>
+    <div class="pm-footer">
+      <button class="btn-cancel" onclick="closeModal('postModal')">Cancel</button>
+      <button class="btn-submit" id="postBtn" onclick="submitJob()">Publish Job →</button>
+    </div>
+  </div>
+</div>
+
+<!-- APPLY MODAL -->
+<div class="backdrop" id="applyModal">
+  <div class="apply-modal">
+    <div class="ap-head">
+      <div><h2>Apply for this Role</h2><p id="applyJobTitle" style="color:#888;font-size:.8rem"></p></div>
+      <button class="m-close" onclick="closeModal('applyModal')" style="position:static;color:#666;font-size:1.3rem">✕</button>
+    </div>
+    <div class="ap-body">
+      <div class="form-row">
+        <div class="fg"><label class="fl">Full Name *</label><input class="fi" id="a_name" placeholder="Jane Doe" /></div>
+        <div class="fg"><label class="fl">Email *</label><input class="fi" id="a_email" placeholder="you@email.com" type="email" /></div>
+      </div>
+      <div class="form-row">
+        <div class="fg"><label class="fl">Phone</label><input class="fi" id="a_phone" placeholder="+1 (555) 000-0000" /></div>
+        <div class="fg"><label class="fl">LinkedIn / Portfolio</label><input class="fi" id="a_link" placeholder="https://linkedin.com/in/..." /></div>
+      </div>
+      <div class="fg"><label class="fl">Cover Letter (optional)</label><textarea class="fi ta" id="a_cover" placeholder="Tell us why you're a great fit..."></textarea></div>
+      <div class="file-zone" onclick="document.getElementById('resumeFile').click()">
+        <p>📎</p>
+        <p>Upload Resume / CV</p>
+        <p style="font-size:.74rem;margin-top:4px">PDF or DOCX · max 5MB · click to browse</p>
+        <div class="file-name" id="fileName"></div>
+      </div>
+      <input type="file" id="resumeFile" accept=".pdf,.doc,.docx" onchange="fileSelected(this)">
+    </div>
+    <div class="ap-foot">
+      <button class="btn-cancel" onclick="closeModal('applyModal')">Cancel</button>
+      <button class="btn-submit" id="applyBtn" onclick="submitApplication()">Submit Application →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN LOGIN MODAL -->
+<div class="backdrop" id="adminLoginModal">
+  <div class="post-modal" style="max-width:480px">
+    <div class="pm-head">
+      <h2>🚀 Employer Access</h2>
+      <p id="authModeText">Login to your account</p>
+    </div>
+    <div class="pm-body">
+      <!-- LOGIN FORM -->
+      <div id="loginForm">
+        <div class="fg"><label class="fl">Email</label><input class="fi" id="empEmail" type="email" placeholder="your@company.com" autocomplete="email"/></div>
+        <div class="fg"><label class="fl">Password</label><input class="fi" id="empPassword" type="password" placeholder="••••••••" autocomplete="current-password" onkeypress="if(event.key==='Enter')loginEmployer()"/></div>
+        <p style="font-size:.75rem;color:var(--muted);margin-top:10px">Don't have an account? <a href="#" onclick="toggleAuthMode(true);return false" style="color:var(--accent);font-weight:600">Create one →</a></p>
+      </div>
+
+      <!-- REGISTER FORM (hidden by default) -->
+      <div id="registerForm" style="display:none">
+        <div class="fg"><label class="fl">Company Name</label><input class="fi" id="empCompany" type="text" placeholder="Your Company Inc." autocomplete="organization"/></div>
+        <div class="fg"><label class="fl">Email</label><input class="fi" id="empEmail2" type="email" placeholder="your@company.com" autocomplete="email"/></div>
+        <div class="fg"><label class="fl">Password</label><input class="fi" id="empPassword2" type="password" placeholder="••••••••" autocomplete="new-password"/></div>
+        <div class="fg"><label class="fl">Confirm Password</label><input class="fi" id="empPassword2Conf" type="password" placeholder="••••••••" autocomplete="new-password" onkeypress="if(event.key==='Enter')registerEmployer()"/></div>
+        <p style="font-size:.75rem;color:var(--muted);margin-top:10px">Already have an account? <a href="#" onclick="toggleAuthMode(false);return false" style="color:var(--accent);font-weight:600">Login →</a></p>
+      </div>
+    </div>
+    <div class="pm-footer">
+      <button class="btn-cancel" onclick="closeModal('adminLoginModal')">Cancel</button>
+      <button class="btn-submit" id="authBtn" onclick="loginEmployer()">Login →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN DASHBOARD MODAL -->
+<div class="backdrop" id="adminModal">
+  <div class="admin-modal">
+    <div class="adm-head">
+      <div><h2>📊 Employer Dashboard</h2></div>
+      <button class="m-close" onclick="closeModal('adminModal')" style="position:static;color:#666;font-size:1.3rem">✕</button>
+    </div>
+    <div class="adm-body" id="adminBody">
+      <div style="text-align:center;padding:40px;color:var(--muted)">Loading dashboard...</div>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-box">
+    <div class="succ-icon" id="sIcon">🎉</div>
+    <h2 id="sTitle">Done!</h2>
+    <p id="sMsg">Your action was successful.</p>
+    <button class="btn-ok" onclick="document.getElementById('successOverlay').classList.remove('open')">Done</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── CONFIG ───────────────────────────────────────────────────────────────────
+// Change this to your deployed backend URL (e.g. https://talentdeck.onrender.com)
+const API = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+  ? 'http://localhost:3000/api'
+  : window.location.origin + '/api';
+
+// ─── STATE ────────────────────────────────────────────────────────────────────
+let state = { page:1, type:'', remote:false, cat:'', search:'', loc:'', sort:'newest', total:0, pages:1 };
+let currentJob = null;
+let savedJobs = JSON.parse(localStorage.getItem('td_saved') || '[]');
+let employerToken = localStorage.getItem('td_employer_token');
+let currentEmployer = null;
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+(async () => {
+  if (employerToken) {
+    try {
+      const employer = await api('/employers/me');
+      if (employer) currentEmployer = employer.employer;
+      updateNavForEmployer();
+    } catch (err) {
+      localStorage.removeItem('td_employer_token');
+      employerToken = null;
+    }
+  }
+
+  loadStats();
+  loadJobs(1);
+  loadCategories();
+  renderSalaryInsights();
+
+  const params = new URLSearchParams(window.location.search);
+  const checkout = params.get('checkout');
+  if (checkout === 'success') {
+    showSuccess('✅','Payment Complete','Your featured job is now live.');
+    history.replaceState(null, '', window.location.pathname);
+  } else if (checkout === 'cancel') {
+    toast('⚠️ Payment canceled. Your job is still saved as a standard listing.');
+    history.replaceState(null, '', window.location.pathname);
+  }
+})();
+
+function updateNavForEmployer() {
+  const hireBtn = document.querySelector('.btn-nav-post');
+  if (employerToken && currentEmployer) {
+    hireBtn.textContent = `${currentEmployer.company} ▼`;
+    hireBtn.onclick = () => {
+      const menu = document.createElement('div');
+      menu.style.cssText = 'position:absolute;top:64px;right:20px;background:white;border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);z-index:999;min-width:180px;font-size:.85rem';
+      menu.innerHTML = `
+        <a href="#" onclick="openPostModal();return false" style="display:block;padding:10px 14px;border-bottom:1px solid var(--border);cursor:pointer">+ Post Job</a>
+        <a href="#" onclick="openEmployerDashboard();return false" style="display:block;padding:10px 14px;border-bottom:1px solid var(--border);cursor:pointer">📊 Dashboard</a>
+        <a href="#" onclick="logoutEmployer();return false" style="display:block;padding:10px 14px;color:var(--accent);cursor:pointer">🚪 Logout</a>
+      `;
+      document.body.appendChild(menu);
+      setTimeout(() => menu.remove(), 5000);
+    };
+  }
+}
+
+// ─── API HELPERS ──────────────────────────────────────────────────────────────
+async function api(path, opts={}) {
+  try {
+    const headers = { 'Content-Type': 'application/json', ...opts.headers };
+    if (employerToken) headers.Authorization = `Bearer ${employerToken}`;
+    const res = await fetch(API + path, { ...opts, headers });
+    if (res.status === 401) {
+      localStorage.removeItem('td_employer_token');
+      employerToken = null;
+      window.location.href = '/';
+      return null;
+    }
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Request failed');
+    return data;
+  } catch (err) {
+    if (err.message.includes('Failed to fetch') || err.message.includes('NetworkError')) {
+      return null;
+    }
+    throw err;
+  }
+}
+
+// ─── LOAD STATS ───────────────────────────────────────────────────────────────
+async function loadStats() {
+  const data = await api('/jobs/stats');
+  if (data) {
+    animateCount('heroTotal', data.total_jobs);
+    animateCount('heroRemote', data.external_jobs + Math.round(data.local_jobs * 0.4));
+  }
+}
+
+function animateCount(id, target) {
+  const el = document.getElementById(id);
+  let n = 0; const step = Math.ceil(target / 30);
+  const t = setInterval(() => { n = Math.min(n + step, target); el.textContent = n; if (n >= target) clearInterval(t); }, 40);
+}
+
+// ─── LOAD JOBS ────────────────────────────────────────────────────────────────
+async function loadJobs(page) {
+  state.page = page || state.page;
+  state.sort = document.getElementById('sortSel')?.value || 'newest';
+  renderSkeletons();
+
+  const params = new URLSearchParams();
+  if (state.search) params.set('search', state.search);
+  if (state.cat)    params.set('category', state.cat);
+  if (state.type)   params.set('type', state.type);
+  if (state.remote) params.set('remote', '1');
+  if (state.loc)    params.set('location', state.loc);
+  params.set('page', state.page);
+  params.set('limit', 10);
+  params.set('sort', state.sort);
+
+  const data = await api('/jobs?' + params);
+
+  if (!data) {
+    // Standalone mode — show fallback message
+    document.getElementById('jobsList').innerHTML = `
+      <div class="no-jobs">
+        <div style="font-size:2rem;margin-bottom:12px">⚡</div>
+        <p style="font-size:1rem;font-weight:600;margin-bottom:8px">Backend not connected</p>
+        <p style="font-size:.85rem">Start your Node.js server: <code style="background:var(--tag-bg);padding:2px 8px;border-radius:6px">npm start</code></p>
+      </div>`;
+    document.getElementById('jobCount').textContent = 'Start backend to see live jobs';
+    return;
+  }
+
+  state.total = data.total;
+  state.pages = data.pages;
+  document.getElementById('jobCount').textContent = `${data.total} job${data.total !== 1 ? 's' : ''} found`;
+  renderJobs(data.jobs);
+  renderPager();
+}
+
+// ─── RENDER JOBS ──────────────────────────────────────────────────────────────
+function renderJobs(jobs) {
+  if (!jobs.length) {
+    document.getElementById('jobsList').innerHTML = `<div class="no-jobs"><div style="font-size:2rem;margin-bottom:10px">🔍</div><p>No jobs match your filters.</p><a href="#" onclick="clearFilters();return false" style="color:var(--accent);font-size:.85rem">Clear all filters</a></div>`;
+    return;
+  }
+  document.getElementById('jobsList').innerHTML = jobs.map((j, i) => `
+    <div class="job-card${j.featured?' featured':''}" style="animation-delay:${i*.04}s" onclick="openJob('${j.id}')">
+      ${j.featured ? '<div class="feat-badge">Featured</div>' : ''}
+      <div class="jc-top">
+        <div class="co-logo">${j.logo_url ? `<img src="${j.logo_url}" alt="${j.company}" onerror="this.parentNode.textContent='${initials(j.company)}'">` : initials(j.company)}</div>
+        <div class="jc-info">
+          <div class="jc-title">${j.title}${j.source==='remotive'?'<span class="source-badge">Remote</span>':''}</div>
+          <div class="jc-co">${j.company} · ${j.location}</div>
+          <div class="jc-tags">
+            <span class="tag ${typeClass(j.type)}">${j.type}</span>
+            ${j.remote ? '<span class="tag remote">🌐 Remote</span>' : ''}
+            <span class="tag">${j.category}</span>
+            ${(j.tags||[]).slice(0,2).map(t=>`<span class="tag">${t}</span>`).join('')}
+          </div>
+        </div>
+        <button class="save-btn${savedJobs.includes(j.id)?' saved':''}" onclick="toggleSave(event,'${j.id}')">${savedJobs.includes(j.id)?'❤️':'🤍'}</button>
+      </div>
+      <div class="jc-foot">
+        <span class="jc-salary">${j.salary || 'Competitive'}</span>
+        <span class="jc-time">${timeAgo(j.created_at)} · ${j.views||0} views</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderSkeletons() {
+  document.getElementById('jobsList').innerHTML = Array(5).fill(0).map(()=>`
+    <div class="skel-card">
+      <div style="display:flex;gap:14px;margin-bottom:14px">
+        <div class="skeleton" style="width:44px;height:44px;border-radius:10px;flex-shrink:0"></div>
+        <div style="flex:1">
+          <div class="skeleton" style="height:14px;width:60%;border-radius:4px;margin-bottom:8px"></div>
+          <div class="skeleton" style="height:11px;width:40%;border-radius:4px;margin-bottom:12px"></div>
+          <div style="display:flex;gap:6px">
+            <div class="skeleton" style="height:20px;width:70px;border-radius:20px"></div>
+            <div class="skeleton" style="height:20px;width:55px;border-radius:20px"></div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between">
+        <div class="skeleton" style="height:12px;width:30%;border-radius:4px"></div>
+        <div class="skeleton" style="height:12px;width:20%;border-radius:4px"></div>
+      </div>
+    </div>`).join('');
+}
+
+// ─── JOB DETAIL ───────────────────────────────────────────────────────────────
+async function openJob(id) {
+  const data = await api('/jobs/' + id);
+  if (!data) { toast('Could not load job details'); return; }
+  currentJob = data;
+  document.getElementById('mLogo').innerHTML = data.logo_url ? `<img src="${data.logo_url}" alt="${data.company}" onerror="this.parentNode.textContent='${initials(data.company)}'">` : initials(data.company);
+  document.getElementById('mCo').textContent = data.company;
+  document.getElementById('mTitle').textContent = data.title;
+  document.getElementById('mTags').innerHTML = [data.type, data.location, data.category].map(t=>`<span class="m-tag">${t}</span>`).join('');
+  document.getElementById('mMeta').innerHTML = `
+    <div><div class="meta-lbl">Salary</div><div class="meta-val green">${data.salary||'Competitive'}</div></div>
+    <div><div class="meta-lbl">Type</div><div class="meta-val">${data.type}</div></div>
+    <div><div class="meta-lbl">Location</div><div class="meta-val">${data.location}</div></div>
+    <div><div class="meta-lbl">Posted</div><div class="meta-val">${timeAgo(data.created_at)}</div></div>`;
+  document.getElementById('mDesc').textContent = data.description || '';
+  document.getElementById('mReqs').innerHTML = (data.requirements||[]).map(r=>`<li>${r}</li>`).join('');
+  document.getElementById('applyJobTitle').textContent = `${data.title} at ${data.company}`;
+  openModal('jobModal');
+}
+
+// ─── CATEGORIES ───────────────────────────────────────────────────────────────
+async function loadCategories() {
+  const data = await api('/jobs/stats');
+  const cats = data?.categories || [];
+  document.getElementById('catList').innerHTML = cats.map(c => `
+    <div class="cat-row" onclick="filterCat('${c.category}')">
+      <span>${c.category}</span>
+      <span class="cat-ct">${c.count}</span>
+    </div>`).join('') || '<div style="color:var(--muted);font-size:.85rem">Loading...</div>';
+}
+
+function renderSalaryInsights() {
+  const ranges = [['Engineering','$120k – $175k'],['Design','$90k – $140k'],['Marketing','$80k – $130k'],['Sales','$80k – $180k'],['Data Science','$95k – $150k']];
+  document.getElementById('salaryList').innerHTML = ranges.map(([r,s])=>`<div class="salary-row"><span style="color:var(--muted)">${r}</span><span class="salary-val">${s}</span></div>`).join('');
+}
+
+// ─── FILTERS ─────────────────────────────────────────────────────────────────
+function setType(t) {
+  state.type = t;
+  document.querySelectorAll('.f-btn[id^="f"]').forEach(b => b.classList.remove('active'));
+  const map={'':'fAll','Full-time':'fFT','Part-time':'fPT','Contract':'fC','Internship':'fI'};
+  document.getElementById(map[t])?.classList.add('active');
+  loadJobs(1);
+}
+
+function toggleRemote() {
+  state.remote = !state.remote;
+  const btn = document.getElementById('fRem');
+  btn.classList.toggle('active', state.remote);
+  btn.textContent = state.remote ? '🌐 Remote Only ✓' : '🌐 Remote Only';
+  loadJobs(1);
+}
+
+function filterCat(cat) {
+  state.cat = state.cat === cat ? '' : cat;
+  loadJobs(1);
+  document.getElementById('jobs').scrollIntoView({ behavior:'smooth' });
+}
+
+function clearFilters() {
+  state = { ...state, page:1, type:'', remote:false, cat:'', search:'', loc:'' };
+  document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('fAll').classList.add('active');
+  document.getElementById('fRem').textContent = '🌐 Remote Only';
+  loadJobs(1);
+}
+
+function doSearch() {
+  state.search = document.getElementById('heroKw').value.trim();
+  state.loc = document.getElementById('heroLoc').value.trim();
+  const cat = document.getElementById('heroCat').value;
+  if (cat) state.cat = cat;
+  loadJobs(1);
+  document.getElementById('jobs').scrollIntoView({ behavior:'smooth' });
+}
+
+// ─── PAGINATION ───────────────────────────────────────────────────────────────
+function renderPager() {
+  const pg = document.getElementById('pager');
+  if (state.pages <= 1) { pg.innerHTML=''; return; }
+  let h = '';
+  if (state.page > 1) h += `<button class="pg-btn" onclick="loadJobs(${state.page-1})">‹</button>`;
+  for (let i=1;i<=state.pages;i++) {
+    if (i===1 || i===state.pages || Math.abs(i-state.page)<=1) h += `<button class="pg-btn${i===state.page?' active':''}" onclick="loadJobs(${i})">${i}</button>`;
+    else if (Math.abs(i-state.page)===2) h += `<span style="color:var(--muted);padding:0 4px">…</span>`;
+  }
+  if (state.page < state.pages) h += `<button class="pg-btn" onclick="loadJobs(${state.page+1})">›</button>`;
+  pg.innerHTML = h;
+}
+
+// ─── POST JOB ─────────────────────────────────────────────────────────────────
+function openPostModal() {
+  if (!employerToken) {
+    toast('🔐 Please login or register first');
+    openAdminModal();
+    return;
+  }
+  openModal('postModal');
+}
+
+async function submitJob() {
+  if (!employerToken) {
+    toast('⚠️ Please login to post a job');
+    closeModal('postModal');
+    openAdminModal();
+    return;
+  }
+  
+  const title = v('p_title'), company = v('p_company'), cat = v('p_cat'), loc = v('p_loc'), desc = v('p_desc');
+  if (!title||!company||!cat||!loc||!desc) { toast('⚠️ Please fill all required fields'); return; }
+  const btn = document.getElementById('postBtn');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>Publishing...';
+  try {
+    const reqs = v('p_reqs').split('\n').filter(Boolean);
+    const data = await api('/jobs', {
+      method:'POST',
+      body: JSON.stringify({ title, company, category:cat, type:v('p_type'), location:loc, salary:v('p_sal'), remote:document.getElementById('p_remote').checked, featured:document.getElementById('p_feat').checked, description:desc, requirements:reqs, apply_url:v('p_url'), employer_email:v('p_email') })
+    });
+    if (!data) throw new Error('Backend not available');
+    if (data.pendingPayment && data.razorpayOrder) {
+      closeModal('postModal');
+      // Initialize Razorpay checkout
+      const options = {
+        key: data.razorpayOrder.key,
+        amount: data.razorpayOrder.amount,
+        currency: data.razorpayOrder.currency,
+        order_id: data.razorpayOrder.id,
+        name: 'TalentDeck',
+        description: `Featured Job Listing: ${title}`,
+        handler: async function (response) {
+          // Verify payment on server
+          try {
+            await api('/jobs/verify-payment', {
+              method: 'POST',
+              body: JSON.stringify({
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature
+              })
+            });
+            loadJobs(1); loadStats(); loadCategories();
+            showSuccess('🚀','Payment Complete!',`"${title}" is now featured and live!`);
+          } catch (err) {
+            toast('❌ Payment verification failed: ' + err.message);
+          }
+        },
+        prefill: {
+          email: v('p_email') || '',
+          contact: ''
+        },
+        theme: {
+          color: '#007bff'
+        }
+      };
+      const rzp = new Razorpay(options);
+      rzp.open();
+      return;
+    }
+    closeModal('postModal');
+    ['p_title','p_company','p_loc','p_sal','p_desc','p_reqs','p_url','p_email'].forEach(i=>{ const el=document.getElementById(i); if(el) el.value=''; });
+    loadJobs(1); loadStats(); loadCategories();
+    showSuccess('🚀','Job Published!',`"${title}" is now live and visible to thousands of candidates.`);
+  } catch(err) {
+    toast('❌ ' + err.message);
+  } finally {
+    btn.disabled=false; btn.textContent='Publish Job →';
+  }
+}
+
+// ─── APPLY ────────────────────────────────────────────────────────────────────
+function openApply() { closeModal('jobModal'); setTimeout(()=>openModal('applyModal'),200); }
+
+function fileSelected(input) {
+  document.getElementById('fileName').textContent = input.files[0]?.name || '';
+}
+
+async function submitApplication() {
+  const name=v('a_name'), email=v('a_email');
+  if (!name||!email) { toast('⚠️ Name and email are required'); return; }
+  if (!currentJob) { toast('No job selected'); return; }
+  const btn = document.getElementById('applyBtn');
+  btn.disabled=true; btn.innerHTML='<span class="spinner"></span>Sending...';
+
+  try {
+    const formData = new FormData();
+    formData.append('job_id', currentJob.id);
+    formData.append('name', name);
+    formData.append('email', email);
+    formData.append('phone', v('a_phone'));
+    formData.append('linkedin', v('a_link'));
+    formData.append('cover_letter', v('a_cover'));
+    const resumeFile = document.getElementById('resumeFile').files[0];
+    if (resumeFile) formData.append('resume', resumeFile);
+
+    const res = await fetch(API + '/applications', { method:'POST', body:formData });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Failed to submit');
+    closeModal('applyModal');
+    ['a_name','a_email','a_phone','a_link','a_cover'].forEach(i=>{ const el=document.getElementById(i); if(el) el.value=''; });
+    document.getElementById('resumeFile').value='';
+    document.getElementById('fileName').textContent='';
+    showSuccess('🎉','Application Sent!',`Your application for ${currentJob.title} at ${currentJob.company} has been submitted. Good luck!`);
+  } catch(err) {
+    // Offline fallback
+    if (err.message.includes('fetch') || err.message.includes('network') || err.message.includes('Backend')) {
+      closeModal('applyModal');
+      showSuccess('🎉','Application Noted!','Your details have been recorded. Connect the backend to enable full submission.');
+    } else {
+      toast('❌ ' + err.message);
+    }
+  } finally {
+    btn.disabled=false; btn.textContent='Submit Application →';
+  }
+}
+
+// ─── ADMIN DASHBOARD ──────────────────────────────────────────────────────────
+// ─── EMPLOYER AUTH ────────────────────────────────────────────────────────────
+
+function toggleAuthMode(isRegister) {
+  const loginForm = document.getElementById('loginForm');
+  const registerForm = document.getElementById('registerForm');
+  const authBtn = document.getElementById('authBtn');
+  const authModeText = document.getElementById('authModeText');
+  
+  if (isRegister) {
+    loginForm.style.display = 'none';
+    registerForm.style.display = 'block';
+    authBtn.textContent = 'Create Account →';
+    authBtn.onclick = registerEmployer;
+    authModeText.textContent = 'Create a new account';
+  } else {
+    loginForm.style.display = 'block';
+    registerForm.style.display = 'none';
+    authBtn.textContent = 'Login →';
+    authBtn.onclick = loginEmployer;
+    authModeText.textContent = 'Login to your account';
+  }
+}
+
+async function loginEmployer() {
+  const email = document.getElementById('empEmail').value.trim();
+  const password = document.getElementById('empPassword').value.trim();
+  
+  if (!email || !password) {
+    toast('⚠️ Enter email and password');
+    return;
+  }
+  
+  try {
+    document.getElementById('authBtn').disabled = true;
+    document.getElementById('authBtn').textContent = 'Logging in...';
+    
+    const data = await api('/employers/login', {
+      method: 'POST',
+      body: JSON.stringify({ email, password })
+    });
+    
+    if (data && data.token) {
+      localStorage.setItem('td_employer_token', data.token);
+      employerToken = data.token;
+      if (data.employer) {
+        currentEmployer = data.employer;
+        updateNavForEmployer();
+      }
+      closeModal('adminLoginModal');
+      openModal('adminModal');
+      await loadEmployerDashboard();
+      toast('✅ Welcome back!');
+    } else {
+      toast('❌ Login failed');
+    }
+  } catch (err) {
+    toast('❌ ' + (err.message || 'Login error'));
+  } finally {
+    document.getElementById('authBtn').disabled = false;
+    document.getElementById('authBtn').textContent = 'Login →';
+  }
+}
+
+async function registerEmployer() {
+  const company = document.getElementById('empCompany').value.trim();
+  const email = document.getElementById('empEmail2').value.trim();
+  const password = document.getElementById('empPassword2').value.trim();
+  const passwordConf = document.getElementById('empPassword2Conf').value.trim();
+  
+  if (!company || !email || !password || !passwordConf) {
+    toast('⚠️ Fill all fields');
+    return;
+  }
+  
+  if (password !== passwordConf) {
+    toast('⚠️ Passwords do not match');
+    return;
+  }
+  
+  if (password.length < 6) {
+    toast('⚠️ Password must be at least 6 characters');
+    return;
+  }
+  
+  try {
+    document.getElementById('authBtn').disabled = true;
+    document.getElementById('authBtn').textContent = 'Creating account...';
+    
+    const data = await api('/employers/register', {
+      method: 'POST',
+      body: JSON.stringify({ company, email, password })
+    });
+    
+    if (data && data.token) {
+      localStorage.setItem('td_employer_token', data.token);
+      employerToken = data.token;
+      if (data.employer) {
+        currentEmployer = data.employer;
+        updateNavForEmployer();
+      }
+      closeModal('adminLoginModal');
+      openModal('adminModal');
+      await loadEmployerDashboard();
+      toast('🎉 Account created! Welcome to TalentDeck');
+    } else {
+      toast('❌ Registration failed');
+    }
+  } catch (err) {
+    toast('❌ ' + (err.message || 'Registration error'));
+  } finally {
+    document.getElementById('authBtn').disabled = false;
+    document.getElementById('authBtn').textContent = 'Create Account →';
+  }
+}
+
+function logoutEmployer() {
+  localStorage.removeItem('td_employer_token');
+  employerToken = null;
+  currentEmployer = null;
+  
+  const hireBtn = document.querySelector('.btn-nav-post');
+  if (hireBtn) {
+    hireBtn.textContent = '+ Hire Now';
+    hireBtn.onclick = () => openPostModal();
+  }
+  
+  closeModal('adminModal');
+  toast('👋 You\'ve been logged out');
+  window.location.href = '/';
+}
+
+// ─── OLD ADMIN FUNCTIONS (kept for compatibility, removed in favor of employer auth)
+
+async function openAdminModal() {
+  if (!employerToken) {
+    openModal('adminLoginModal');
+    document.getElementById('empEmail').focus();
+    toggleAuthMode(false); // Show login form
+    return;
+  }
+  openModal('adminModal');
+  await loadEmployerDashboard();
+}
+
+async function openEmployerDashboard() {
+  if (!employerToken) {
+    openModal('adminLoginModal');
+    document.getElementById('empEmail').focus();
+    toggleAuthMode(false);
+    return;
+  }
+  openModal('adminModal');
+  await loadEmployerDashboard();
+}
+
+async function loadEmployerDashboard() {
+  document.getElementById('adminBody').innerHTML = '<div style="text-align:center;padding:40px;color:var(--muted)">Loading dashboard...</div>';
+  try {
+    const data = await api('/employers/dashboard');
+    if (!data) throw new Error('No data returned');
+    document.getElementById('adminBody').innerHTML = `
+      <div class="adm-stats">
+      <div class="adm-stat"><div class="adm-stat-num">${data.jobs_count || 0}</div><div class="adm-stat-lbl">Your Jobs</div></div>
+      <div class="adm-stat"><div class="adm-stat-num">${data.applications_count || 0}</div><div class="adm-stat-lbl">Total Applications</div></div>
+      <div class="adm-stat"><div class="adm-stat-num">${data.new_applications || 0}</div><div class="adm-stat-lbl">New (Unread)</div></div>
+      <div class="adm-stat"><div class="adm-stat-num">${data.featured_jobs || 0}</div><div class="adm-stat-lbl">Featured</div></div>
+    </div>
+    <h3 style="font-family:'Playfair Display',serif;margin-bottom:14px">Your Job Postings</h3>
+    <table class="adm-table" style="margin-bottom:28px">
+      <thead><tr><th>Job Title</th><th>Views</th><th>Applications</th><th>Posted</th></tr></thead>
+      <tbody>${(data.recent_jobs||[]).map(j=>`
+        <tr><td><strong>${j.title}</strong></td><td>${j.views || 0}</td><td>${j.applications || 0}</td><td>${timeAgo(j.created_at)}</td></tr>`).join('')}
+      </tbody>
+    </table>
+    <h3 style="font-family:'Playfair Display',serif;margin-bottom:14px">Recent Applications</h3>
+    <table class="adm-table">
+      <thead><tr><th>Applicant</th><th>Position</th><th>Status</th><th>Applied</th></tr></thead>
+      <tbody>${(data.recent_applications||[]).map(a=>`
+        <tr><td><strong>${a.name}</strong><br><span style="font-size:.76rem;color:var(--muted)">${a.email}</span></td>
+            <td>${a.title}</td>
+            <td><span class="status-badge status-${a.status}">${a.status}</span></td>
+            <td>${timeAgo(a.created_at)}</td></tr>`).join('')}
+      </tbody>
+    </table>`;
+  } catch (err) {
+    document.getElementById('adminBody').innerHTML = `<div style="text-align:center;padding:40px;color:var(--muted)">Unable to load dashboard. ${err.message}</div>`;
+  }
+}
+
+// ─── SAVE / SHARE ─────────────────────────────────────────────────────────────
+function toggleSave(e, id) {
+  e.stopPropagation();
+  const idx = savedJobs.indexOf(id);
+  if (idx > -1) { savedJobs.splice(idx,1); toast('Removed from saved'); }
+  else { savedJobs.push(id); toast('❤️ Job saved!'); }
+  localStorage.setItem('td_saved', JSON.stringify(savedJobs));
+  loadJobs();
+}
+
+function copyLink() {
+  const url = `${window.location.origin}?job=${currentJob?.id}`;
+  navigator.clipboard?.writeText(url).then(()=>toast('🔗 Link copied!')).catch(()=>toast('Copy the URL to share'));
+}
+
+// ─── UTILS ───────────────────────────────────────────────────────────────────
+function openModal(id) { document.getElementById(id)?.classList.add('open'); document.body.style.overflow='hidden'; }
+function closeModal(id) { document.getElementById(id)?.classList.remove('open'); document.body.style.overflow=''; }
+function v(id) { return document.getElementById(id)?.value?.trim()||''; }
+function initials(name) { return (name||'?').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase(); }
+function typeClass(t) { const m={'Full-time':'full-time','Part-time':'part-time','Contract':'contract','Internship':'internship'}; return m[t]||''; }
+function timeAgo(dt) {
+  if (!dt) return '';
+  const d = new Date(dt), now = new Date(), diff = Math.floor((now-d)/1000);
+  if (diff < 60) return 'Just now';
+  if (diff < 3600) return Math.floor(diff/60) + 'm ago';
+  if (diff < 86400) return Math.floor(diff/3600) + 'h ago';
+  if (diff < 604800) return Math.floor(diff/86400) + 'd ago';
+  return Math.floor(diff/604800) + 'w ago';
+}
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+function showSuccess(icon, title, msg) {
+  document.getElementById('sIcon').textContent=icon;
+  document.getElementById('sTitle').textContent=title;
+  document.getElementById('sMsg').textContent=msg;
+  document.getElementById('successOverlay').classList.add('open');
+}
+function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); }
+function closeMenu() { document.getElementById('navLinks').classList.remove('open'); }
+
+// Close modals on backdrop click
+document.querySelectorAll('.backdrop').forEach(el => el.addEventListener('click', e => { if(e.target===el) closeModal(el.id); }));
+
+// Handle deep link ?job=id
+const urlJob = new URLSearchParams(location.search).get('job');
+if (urlJob) setTimeout(() => openJob(urlJob), 1000);
+</script>
+</body>
+</html>

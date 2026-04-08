@@ -1,0 +1,12 @@
+{
+  "private": true,
+  "scripts": {
+    "install": "cd talentdeck && npm install",
+    "start": "cd talentdeck && npm start",
+    "dev": "cd talentdeck && npm run dev"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "jsonwebtoken": "^9.0.3"
+  }
+}
